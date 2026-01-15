@@ -1,0 +1,25 @@
+{
+  "name": "northstar-sales-agent",
+  "version": "1.0.0",
+  "description": "AI Sales Agent - Real-time Executable Demo",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "api": "node apiServer.js",
+    "dev": "node server.js",
+    "all": "node server.js & node apiServer.js"
+  },
+  "keywords": [
+    "sales",
+    "agent",
+    "ai",
+    "pipeline"
+  ],
+  "author": "",
+  "license": "MIT",
+  "optionalDependencies": {
+    "mysql2": "^3.16.0",
+    "pg": "^8.11.0"
+  }
+}

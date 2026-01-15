@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northstar Sales Agent - Advanced Edition</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+    header {
+      background: rgba(255,255,255,0.95);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+    .tab-navigation {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #eee;
+    }
+    .tab-button {
+      padding: 12px 20px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-weight: 600;
+      color: #666;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s;
+    }
+    .tab-button.active {
+      color: #667eea;
+      border-bottom-color: #667eea;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    input, select {
+      flex: 1;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    .btn-secondary {
+      background: #f093fb;
+      color: white;
+    }
+    .btn-secondary:hover {
+      background: #e678f0;
+    }
+    .btn-success {
+      background: #48bb78;
+      color: white;
+    }
+    .btn-success:hover {
+      background: #38a169;
+    }
+    .btn-danger {
+      background: #f56565;
+      color: white;
+    }
+    .btn-danger:hover {
+      background: #e53e3e;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 1200px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: rgba(255,255,255,0.95);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .panel h3 {
+      color: #333;
+      margin-bottom: 15px;
+      font-size: 16px;
+      border-bottom: 2px solid #667eea;
+      padding-bottom: 10px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #333;
+      font-size: 13px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    #state, #schemaInfo {
+      background: #f5f7fa;
+      padding: 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      color: #667eea;
+      min-height: 30px;
+      font-size: 14px;
+    }
+    #output, #proposalPreview {
+      background: #f5f7fa;
+      padding: 12px;
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      max-height: 500px;
+      overflow-y: auto;
+      color: #333;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      line-height: 1.4;
+    }
+    .log {
+      background: #1a1a1a;
+      color: #0f0;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      padding: 12px;
+      border-radius: 6px;
+      height: 300px;
+      overflow-y: auto;
+      border-left: 3px solid #0f0;
+      line-height: 1.5;
+    }
+    .log::-webkit-scrollbar {
+      width: 8px;
+    }
+    .log::-webkit-scrollbar-track {
+      background: #333;
+    }
+    .log::-webkit-scrollbar-thumb {
+      background: #0f0;
+      border-radius: 4px;
+    }
+    .full-width {
+      grid-column: 1 / -1;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-left: 10px;
+    }
+    .status-badge.processing {
+      background: #fff3cd;
+      color: #856404;
+    }
+    .status-badge.success {
+      background: #d4edda;
+      color: #155724;
+    }
+    .status-badge.error {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    .schema-display {
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 10px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .table-info {
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .table-info h4 {
+      color: #667eea;
+      margin-bottom: 5px;
+      font-size: 13px;
+    }
+    .field-list {
+      font-size: 12px;
+      color: #666;
+    }
+    .field-list li {
+      list-style: none;
+      padding: 2px 0;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🧠 Northstar Sales Agent - Advanced Edition <span class="status-badge processing" id="statusBadge">Ready</span></h1>
+    
+    <div class="tab-navigation">
+      <button class="tab-button active" data-tab="agent">Sales Agent</button>
+      <button class="tab-button" data-tab="database">Database Connection</button>
+      <button class="tab-button" data-tab="schema">Schema Analysis</button>
+      <button class="tab-button" data-tab="crm">CRM Tool</button>
+      <button class="tab-button" data-tab="email">Email Tool</button>
+      <button class="tab-button" data-tab="graph">Graph Tool</button>
+      <button class="tab-button" data-tab="proposal">Proposal Preview</button>
+    </div>
+  </header>
+
+  <!-- Tab 1: Sales Agent -->
+  <div id="agent" class="tab-content active">
+    <div class="panel">
+      <h3>📝 Quick Proposal Generation</h3>
+      <div class="input-group">
+        <input 
+          id="userInput" 
+          type="text"
+          placeholder="Enter company name or entity" 
+          autocomplete="off"
+        />
+        <button id="runBtn" class="btn-primary">▶ Generate Proposal</button>
+        <button id="undoBtn" class="btn-secondary">↶ Reset</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h3>📊 Agent State</h3>
+        <div id="state"></div>
+      </div>
+      <div class="panel">
+        <h3>📄 Output</h3>
+        <div id="output"></div>
+      </div>
+      <div class="panel full-width">
+        <h3>🔍 Agent Log</h3>
+        <div id="log" class="log"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 2: Database Connection -->
+  <div id="database" class="tab-content">
+    <div class="panel">
+      <h3>🔗 Database Connection Setup</h3>
+      <div class="form-group">
+        <label>Database Type</label>
+        <select id="dbType">
+          <option value="sqlite">SQLite (Local)</option>
+          <option value="mysql">MySQL</option>
+          <option value="postgresql">PostgreSQL</option>
+          <option value="mongodb">MongoDB</option>
+        </select>
+      </div>
+
+      <div id="dbForm">
+        <!-- SQLite -->
+        <div id="sqlite-form" class="db-form-section" style="display:block;">
+          <div class="form-group">
+            <label>Database Path (use :memory: for sample data)</label>
+            <input id="sqlitePath" type="text" placeholder="path/to/database.db" value=":memory:"/>
+          </div>
+          <div class="form-group">
+            <label>API URL (Optional - for real database connections)</label>
+            <input id="apiUrl" type="text" placeholder="http://localhost:3001" value=""/>
+            <small style="color:#666; font-size:11px;">Leave empty for sample data. For real DB, start API server: <code>npm run api</code></small>
+          </div>
+        </div>
+
+        <!-- MySQL/PostgreSQL -->
+        <div id="mysql-form" class="db-form-section" style="display:none;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Host</label>
+              <input id="dbHost" type="text" placeholder="localhost" value="localhost"/>
+            </div>
+            <div class="form-group">
+              <label>Port</label>
+              <input id="dbPort" type="number" placeholder="3306" value="3306"/>
+            </div>
+            <div class="form-group">
+              <label>Username</label>
+              <input id="dbUser" type="text" placeholder="root"/>
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input id="dbPass" type="password" placeholder="password"/>
+            </div>
+            <div class="form-group">
+              <label>Database</label>
+              <input id="dbName" type="text" placeholder="sales_db"/>
+            </div>
+            <div class="form-group full-width">
+              <label>API URL (Optional - defaults to http://localhost:3001)</label>
+              <input id="apiUrl" type="text" placeholder="http://localhost:3001" value=""/>
+              <small style="color:#666; font-size:11px;">Leave empty to use default. Start API server with: <code>npm run api</code></small>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <button id="testConnBtn" class="btn-primary">🔌 Test Connection</button>
+          <button id="connectBtn" class="btn-success">✓ Connect</button>
+          <button id="disconnectBtn" class="btn-danger">✕ Disconnect</button>
+        </div>
+      </div>
+
+      <div id="connectionStatus" style="margin-top:15px; padding:12px; background:#f5f7fa; border-radius:6px; display:none;">
+        <strong>Connection Status:</strong> <span id="statusText"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 3: Schema Analysis -->
+  <div id="schema" class="tab-content">
+    <div class="grid">
+      <div class="panel">
+        <h3>📋 Database Schema</h3>
+        <button id="analyzeSchemaBtn" class="btn-primary">🔍 Analyze Schema</button>
+        <div id="schemaInfo" style="margin-top:10px;"></div>
+        <div id="schemaDisplay" class="schema-display" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="panel">
+        <h3>🤖 AI Schema Analysis</h3>
+        <div id="aiAnalysis" style="background:#f5f7fa; padding:12px; border-radius:6px; font-size:13px; max-height:400px; overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 4: CRM Tool -->
+  <div id="crm" class="tab-content">
+    <div class="grid">
+      <div class="panel">
+        <h3>📊 CRM Tool - Client Lookup</h3>
+        <div class="form-group">
+          <label>Search Client</label>
+          <div class="input-group">
+            <input id="crmSearchInput" type="text" placeholder="Enter company or client name" />
+            <button id="crmSearchBtn" class="btn-primary">🔍 Search</button>
+          </div>
+        </div>
+        <div id="crmResults" style="margin-top:15px; background:#f5f7fa; padding:12px; border-radius:6px; min-height:200px;">
+          <p style="color:#666;">Enter a client name and click Search to query CRM</p>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>📋 CRM Data Source</h3>
+        <div id="crmDataSource" style="background:#f5f7fa; padding:12px; border-radius:6px;">
+          <p><strong>Source:</strong> <span id="crmSourceStatus">Not connected</span></p>
+          <p style="margin-top:10px; font-size:12px; color:#666;">
+            CRM Tool queries the connected database or mock CRM data.
+            Use this tool to search for clients, accounts, and deals.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 5: Email Tool -->
+  <div id="email" class="tab-content">
+    <div class="grid">
+      <div class="panel">
+        <h3>📧 Email Tool - Email Lookup</h3>
+        <div class="form-group">
+          <label>Search by Contact Email</label>
+          <div class="input-group">
+            <input id="emailSearchInput" type="email" placeholder="Enter contact email address" />
+            <button id="emailSearchBtn" class="btn-primary">🔍 Search</button>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:15px;">
+          <label>Extract Discounts</label>
+          <button id="extractDiscountsBtn" class="btn-secondary">💰 Extract Discounts</button>
+        </div>
+        <div id="emailResults" style="margin-top:15px; background:#f5f7fa; padding:12px; border-radius:6px; min-height:200px; max-height:400px; overflow-y:auto;">
+          <p style="color:#666;">Enter an email address and click Search to find emails</p>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>📋 Email Data Source</h3>
+        <div id="emailDataSource" style="background:#f5f7fa; padding:12px; border-radius:6px;">
+          <p><strong>Source:</strong> <span id="emailSourceStatus">Not connected</span></p>
+          <p style="margin-top:10px; font-size:12px; color:#666;">
+            Email Tool searches emails from the connected database or mock email data.
+            Use this to find communication history and extract discount information.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 6: Graph Tool -->
+  <div id="graph" class="tab-content">
+    <div class="grid">
+      <div class="panel">
+        <h3>🔗 Graph Tool - Graph Queries</h3>
+        <div class="form-group">
+          <label>Query Type</label>
+          <select id="graphQueryType">
+            <option value="CRM_ACCOUNT">CRM Account</option>
+            <option value="MAIL_FROM_CONTACT">Emails from Contact</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Query Parameters (JSON)</label>
+          <textarea id="graphQueryParams" rows="4" placeholder='{"name": "Acme Corp"}' style="width:100%; padding:8px; border:2px solid #ddd; border-radius:6px; font-family:monospace;"></textarea>
+        </div>
+        <button id="graphQueryBtn" class="btn-primary">▶ Execute Query</button>
+        <div id="graphResults" style="margin-top:15px; background:#f5f7fa; padding:12px; border-radius:6px; min-height:200px; max-height:400px; overflow-y:auto;">
+          <p style="color:#666;">Select query type, enter parameters, and click Execute</p>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>📋 Graph Tool Info</h3>
+        <div style="background:#f5f7fa; padding:12px; border-radius:6px;">
+          <p><strong>Available Queries:</strong></p>
+          <ul style="margin-top:10px; font-size:12px;">
+            <li><strong>CRM_ACCOUNT:</strong> Find account by name</li>
+            <li><strong>MAIL_FROM_CONTACT:</strong> Get emails from contact</li>
+          </ul>
+          <p style="margin-top:15px; font-size:12px; color:#666;">
+            Graph Tool provides a unified interface for querying CRM and Email data.
+            It abstracts the underlying data sources and provides consistent results.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 7: Proposal Preview -->
+  <div id="proposal" class="tab-content">
+    <div class="grid">
+      <div class="panel full-width">
+        <h3>📑 Generated Proposal Preview</h3>
+        <div class="input-group">
+          <input id="clientName" type="text" placeholder="Client/Company Name" />
+          <button id="generateProposalBtn" class="btn-primary">📄 Generate Full Proposal</button>
+        </div>
+        <div id="proposalPreview" style="margin-top:15px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
