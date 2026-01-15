@@ -227,7 +227,7 @@ export class DatabaseConnector {
       },
       emails: {
         tableName: 'emails',
-        rowCount: 10,
+        rowCount: 4,
         columns: [
           { name: 'id', type: 'INTEGER' },
           { name: 'from_address', type: 'VARCHAR(255)' },
@@ -252,7 +252,10 @@ export class DatabaseConnector {
         { id: 4, customer_id: 3, amount: 15000, due_date: '2024-04-01', description: 'Initial Consultation', status: 'open' }
       ],
       emails: [
-        { id: 1, from_address: 'john@acme.com', to_address: 'sales@company.com', subject: 'Interested in proposal', body: 'We would like to discuss pricing', sent_date: '2024-01-10' }
+        { id: 1, from_address: 'john@acme.com', to_address: 'sales@company.com', subject: 'Interested in proposal', body: 'We would like to discuss pricing. Can we get a 10% discount?', sent_date: '2024-01-10 10:00:00' },
+        { id: 2, from_address: 'jane@cyberdyne.com', to_address: 'sales@company.com', subject: 'Pricing discussion', body: 'Need 10% discount on the Security Suite package', sent_date: '2024-01-12 14:30:00' },
+        { id: 3, from_address: 'bob@newco.com', to_address: 'sales@company.com', subject: 'Discount negotiation', body: 'Let us keep it at 5% discount for the consultation', sent_date: '2024-01-14 09:15:00' },
+        { id: 4, from_address: 'john@acme.com', to_address: 'sales@company.com', subject: 'Follow-up on proposal', body: 'Following up on our proposal discussion. We need the Enterprise Software solution.', sent_date: '2024-01-15 16:45:00' }
       ]
     };
   }

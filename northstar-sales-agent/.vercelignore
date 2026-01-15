@@ -1,0 +1,36 @@
+# Vercel ignore file - excludes files from deployment
+
+# Documentation (not needed in production)
+*.md
+!README.md
+
+# Development files
+node_modules/
+.git/
+.vscode/
+.idea/
+
+# Build artifacts (if any)
+dist/
+build/
+*.log
+
+# Test files
+test.js
+*.test.js
+*.spec.js
+
+# Development server files
+server.js
+apiServer.js
+
+# Lock files (package-lock.json is fine, but we can exclude if needed)
+# package-lock.json
+
+# PDFs and other large files
+*.pdf
+
+# Environment files (should use Vercel dashboard instead)
+.env
+.env.local
+.env.*.local
